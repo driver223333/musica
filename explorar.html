@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar · StudyBeats</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <main class="contenido">
+    <header class="cabecera">
+      <div>
+        <h1 id="saludo">Hola 👋</h1>
+        <p>¿Qué vas a estudiar hoy?</p>
+      </div>
+    </header>
+
+    <div class="buscador">
+      <span id="icono-buscar"></span>
+      <label for="buscar" class="sr-only">Buscar pistas</label>
+      <input class="input" type="search" id="buscar" placeholder="Buscar por título o autor">
+    </div>
+
+    <div class="chips seccion" id="chips" aria-label="Filtrar por tema"></div>
+
+    <section>
+      <div class="grid-pistas" id="grid-pistas" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/explorar.js"></script>
+</body>
+</html>

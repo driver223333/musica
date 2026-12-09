@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar · StudyBeats</title>
+  <meta name="description" content="StudyBeats: tu música y tus clases, ordenadas para estudiar.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ingreso">
+
+    <!-- Lado izquierdo: marca -->
+    <section class="ingreso-hero">
+      <a class="logo" href="index.html" id="logo"></a>
+      <div>
+        <h1>Tu música y tus clases, <em>ordenadas</em> para estudiar</h1>
+        <p>Sube audios de concentración, clases grabadas y podcasts. Organízalos por tema y crea tus playlists de estudio.</p>
+      </div>
+      <div class="ondas" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <small class="texto-2">ISTP Urusayhua · Quillabamba</small>
+    </section>
+
+    <!-- Lado derecho: formularios -->
+    <section class="ingreso-form">
+      <div class="ingreso-tarjeta">
+
+        <!-- Ingresar / Crear cuenta -->
+        <div id="vista-acceso">
+          <div class="tabs" role="tablist">
+            <button class="tab activo" role="tab" data-tab="ingresar" aria-selected="true">Ingresar</button>
+            <button class="tab" role="tab" data-tab="registro" aria-selected="false">Crear cuenta</button>
+          </div>
+
+          <!-- INGRESAR -->
+          <form id="form-ingresar" novalidate>
+            <h2>¡Hola de nuevo!</h2>
+            <p class="texto-2" style="margin: 4px 0 24px">Ingresa para seguir estudiando.</p>
+            <div class="campo">
+              <label for="in-correo">Correo</label>
+              <input class="input" type="email" id="in-correo" placeholder="nombre@gmail.com" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="in-clave">Contraseña</label>
+              <div class="campo-clave">
+                <input class="input" type="password" id="in-clave" placeholder="Tu contraseña" autocomplete="current-password" required>
+                <button type="button" class="btn-icono js-ojo" aria-label="Mostrar contraseña"></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primario btn-bloque" id="btn-ingresar">Ingresar</button>
+            <p class="mensaje" id="msg-ingresar" role="alert"></p>
+
+            <div class="aviso oculto" id="aviso-confirmar">
+              <p>Tu correo aún no está confirmado. Revisa tu bandeja de entrada (y spam) y haz clic en el enlace.</p>
+              <button type="button" class="btn btn-secundario btn-sm" id="btn-reenviar">Reenviar correo de confirmación</button>
+            </div>
+
+            <p class="centro"><button type="button" class="enlace-btn" id="btn-olvide">¿Olvidaste tu contraseña?</button></p>
+          </form>
+
+          <!-- CREAR CUENTA -->
+          <form id="form-registro" class="oculto" novalidate>
+            <h2>Crea tu cuenta</h2>
+            <p class="texto-2" style="margin: 4px 0 24px">Es gratis y solo toma un minuto.</p>
+            <div class="campo">
+              <label for="re-nombre">Nombre</label>
+              <input class="input" type="text" id="re-nombre" placeholder="Tu nombre" autocomplete="name" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label for="re-carrera">Carrera <span class="texto-2">(opcional)</span></label>
+              <input class="input" type="text" id="re-carrera" placeholder="Ej. Arquitectura de Plataformas" maxlength="80">
+            </div>
+            <div class="campo">
+              <label for="re-correo">Correo</label>
+              <input class="input" type="email" id="re-correo" placeholder="nombre@gmail.com" autocomplete="email" required>
+            </div>
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="re-clave">Contraseña</label>
+                <div class="campo-clave">
+                  <input class="input" type="password" id="re-clave" placeholder="Mín. 6 caracteres" autocomplete="new-password" required>
+                  <button type="button" class="btn-icono js-ojo" aria-label="Mostrar contraseña"></button>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="re-clave2">Confirmar</label>
+                <input class="input" type="password" id="re-clave2" placeholder="Repítela" autocomplete="new-password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primario btn-bloque" id="btn-registrar">Crear cuenta</button>
+            <p class="mensaje" id="msg-registro" role="alert"></p>
+            <p class="texto-2" style="font-size: 13px">Te enviaremos un correo para confirmar tu cuenta.</p>
+          </form>
+        </div>
+
+        <!-- Registro enviado -->
+        <div id="vista-enviado" class="oculto">
+          <h2>Revisa tu correo 📬</h2>
+          <p class="texto-2" style="margin: 8px 0 24px">
+            Enviamos un enlace de confirmación a <strong id="correo-enviado"></strong>.
+            Haz clic en él para activar tu cuenta y entrar a StudyBeats.
+          </p>
+          <button class="btn btn-secundario btn-bloque" id="btn-volver-ingreso">Volver a ingresar</button>
+        </div>
+
+        <!-- Nueva contraseña (llega desde el correo de recuperación) -->
+        <form id="vista-clave" class="oculto" novalidate>
+          <h2>Nueva contraseña</h2>
+          <p class="texto-2" style="margin: 4px 0 24px">Escribe tu nueva contraseña para entrar.</p>
+          <div class="campo">
+            <label for="nc-clave">Nueva contraseña</label>
+            <input class="input" type="password" id="nc-clave" minlength="6" autocomplete="new-password" required>
+          </div>
+          <div class="campo">
+            <label for="nc-clave2">Repite la contraseña</label>
+            <input class="input" type="password" id="nc-clave2" minlength="6" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloque">Guardar y entrar</button>
+          <p class="mensaje" id="msg-clave" role="alert"></p>
+        </form>
+
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

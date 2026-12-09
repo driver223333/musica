@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <!-- Ondas de sonido -->
+  <path d="M15 9.5c5.5-4 12.5-4 18 0" stroke="#7C4DFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M19 13c3-2 7-2 10 0" stroke="#7C4DFF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Libro abierto -->
+  <path d="M5 18.5c6.5-2.6 13-2 18 1.8V41c-5-3.6-11.5-4.2-18-1.6V18.5Z" fill="#7C4DFF"/>
+  <path d="M43 18.5c-6.5-2.6-13-2-18 1.8V41c5-3.6 11.5-4.2 18-1.6V18.5Z" fill="#7C4DFF"/>
+  <!-- Botón play -->
+  <circle cx="24" cy="30" r="8.5" fill="#1E1433"/>
+  <path d="M21.5 25.8v8.4l6.8-4.2-6.8-4.2Z" fill="#FF6B6B"/>
+</svg>

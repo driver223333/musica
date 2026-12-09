@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subir pista · StudyBeats</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <main class="contenido">
+    <header class="cabecera">
+      <div>
+        <h1>Subir una pista</h1>
+        <p>Comparte un audio de estudio con la comunidad (MP3, máx. 10 MB).</p>
+      </div>
+    </header>
+
+    <form id="form-subir" class="tarjeta contenedor-form" novalidate>
+      <!-- Archivo -->
+      <div class="campo">
+        <label>Archivo de audio</label>
+        <label class="zona-archivo" id="zona-archivo" for="archivo">
+          <span id="icono-zona"></span>
+          <strong>Arrastra tu MP3 aquí o haz clic para elegirlo</strong>
+          <span>Solo archivos .mp3 de hasta 10 MB</span>
+        </label>
+        <input type="file" id="archivo" accept=".mp3,audio/mpeg" class="sr-only">
+
+        <div class="archivo-elegido oculto" id="archivo-elegido">
+          <span id="icono-elegido"></span>
+          <div>
+            <p id="archivo-nombre"></p>
+            <small id="archivo-info"></small>
+          </div>
+          <button type="button" class="btn-icono peligro" id="btn-quitar" aria-label="Quitar archivo"></button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input class="input" type="text" id="titulo" maxlength="100" placeholder="Ej. Clase de redes – Subnetting" required>
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="autor">Autor <span class="texto-2">(opcional)</span></label>
+          <input class="input" type="text" id="autor" maxlength="80" placeholder="Ej. Prof. Loayza">
+        </div>
+        <div class="campo">
+          <label for="tema">Tema</label>
+          <select class="input" id="tema" required>
+            <option value="">Elige un tema</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="progreso oculto" id="progreso"><div></div></div>
+      <p class="mensaje" id="msg-subir" role="alert"></p>
+
+      <div class="modal-acciones">
+        <a href="mis-pistas.html" class="btn btn-secundario">Cancelar</a>
+        <button type="submit" class="btn btn-primario" id="btn-subir">Subir pista</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/subir.js"></script>
+</body>
+</html>
