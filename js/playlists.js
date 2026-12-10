@@ -88,7 +88,7 @@ function alHacerClic(e) {
   }
 
   const card = e.target.closest('.js-abrir');
-  if (card) location.href = `playlist.html?id=${playlists[Number(card.dataset.i)].id}`;
+  if (card) location.href = `/playlist/?id=${playlists[Number(card.dataset.i)].id}`;
 }
 
 // ---------- CREATE / UPDATE (mismo modal) ----------

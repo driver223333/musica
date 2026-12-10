@@ -44,7 +44,7 @@ function render() {
         ${ICONOS.subir}
         <h3>Aún no subiste ninguna pista</h3>
         <p>Comparte tu primer audio de estudio.</p>
-        <a href="subir.html" class="btn btn-primario">Subir pista</a>
+        <a href="/subir/" class="btn btn-primario">Subir pista</a>
       </div>`;
     return;
   }

@@ -4,8 +4,8 @@
 import { db, TIPO_ENLACE } from './supabase.js';
 import { $, ICONOS, LOGO_TEXTO, correoValido } from './comun.js';
 
-const URL_APP = new URL('explorar.html', location.href).href;
-const URL_INGRESO = new URL('index.html', location.href).href;
+const URL_APP = new URL('/explorar/', location.href).href;
+const URL_INGRESO = new URL('/', location.href).href;
 
 $('#logo').innerHTML = LOGO_TEXTO;
 
@@ -35,7 +35,7 @@ const { data: { session } } = await db.auth.getSession();
 if (enRecuperacion) {
   mostrarVista('vista-clave');
 } else if (session) {
-  location.replace('explorar.html');
+  location.replace('/explorar/');
 }
 
 // ---------- Pestañas ----------
@@ -92,7 +92,7 @@ $('#form-ingresar').addEventListener('submit', async (e) => {
     }
     return mensaje('msg-ingresar', error.message);
   }
-  location.replace('explorar.html');
+  location.replace('/explorar/');
 });
 
 // ---------- Reenviar confirmación ----------
@@ -162,7 +162,7 @@ $('#form-registro').addEventListener('submit', async (e) => {
   }
   if (data.session) {
     // La confirmación por correo está desactivada: entra directo
-    location.replace('explorar.html');
+    location.replace('/explorar/');
     return;
   }
   $('#correo-enviado').textContent = correo;
@@ -185,5 +185,5 @@ $('#vista-clave').addEventListener('submit', async (e) => {
 
   const { error } = await db.auth.updateUser({ password: c1 });
   if (error) return mensaje('msg-clave', error.message);
-  location.replace('explorar.html');
+  location.replace('/explorar/');
 });

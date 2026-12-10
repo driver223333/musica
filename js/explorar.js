@@ -74,7 +74,7 @@ function render() {
         ${ICONOS.musica}
         <h3>${filtrando ? 'No hay pistas con ese filtro' : 'Todavía no hay pistas'}</h3>
         <p>${filtrando ? 'Prueba con otro tema o búsqueda.' : 'Sé el primero en compartir un audio para estudiar.'}</p>
-        <a href="subir.html" class="btn btn-primario">${ICONOS.subir} Subir pista</a>
+        <a href="/subir/" class="btn btn-primario">${ICONOS.subir} Subir pista</a>
       </div>`;
     return;
   }
@@ -133,7 +133,7 @@ function abrirMenuPlaylists(boton, pistaId) {
     ${misPlaylists.length
       ? misPlaylists.map((pl) => `<button data-playlist="${pl.id}">${esc(pl.nombre)}</button>`).join('')
       : '<p class="vacio-menu">Aún no tienes playlists.</p>'}
-    <a href="playlists.html?nueva=1">+ Crear playlist</a>`;
+    <a href="/playlists/?nueva=1">+ Crear playlist</a>`;
   document.body.appendChild(menu);
 
   // Posición junto al botón, sin salirse de la pantalla

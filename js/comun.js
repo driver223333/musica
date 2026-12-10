@@ -173,11 +173,11 @@ export async function obtenerUsuario() {
 export async function iniciarPagina(activo) {
   const usuario = await obtenerUsuario();
   if (!usuario) {
-    location.replace('index.html');
+    location.replace('/');
     return null;
   }
   db.auth.onAuthStateChange((evento) => {
-    if (evento === 'SIGNED_OUT') location.replace('index.html');
+    if (evento === 'SIGNED_OUT') location.replace('/');
   });
 
   const { data: perfil } = await db.from('perfiles').select('nombre, carrera').eq('id', usuario.id).maybeSingle();
@@ -193,10 +193,10 @@ export async function iniciarPagina(activo) {
 // Barra lateral (componente reutilizado en todas las pantallas)
 // ---------------------------------------------------------------------
 const NAV = [
-  { id: 'explorar', texto: 'Explorar', href: 'explorar.html', icono: ICONOS.explorar },
-  { id: 'subir', texto: 'Subir pista', href: 'subir.html', icono: ICONOS.subir },
-  { id: 'mis-pistas', texto: 'Mis pistas', href: 'mis-pistas.html', icono: ICONOS.misPistas },
-  { id: 'playlists', texto: 'Mis playlists', href: 'playlists.html', icono: ICONOS.playlist },
+  { id: 'explorar', texto: 'Explorar', href: '/explorar/', icono: ICONOS.explorar },
+  { id: 'subir', texto: 'Subir pista', href: '/subir/', icono: ICONOS.subir },
+  { id: 'mis-pistas', texto: 'Mis pistas', href: '/mis-pistas/', icono: ICONOS.misPistas },
+  { id: 'playlists', texto: 'Mis playlists', href: '/playlists/', icono: ICONOS.playlist },
 ];
 
 function renderSidebar(activo, usuario) {
@@ -204,7 +204,7 @@ function renderSidebar(activo, usuario) {
   if (!aside) return;
   const nombre = usuario.perfil.nombre;
   aside.innerHTML = `
-    <a class="logo" href="explorar.html" aria-label="StudyBeats, ir a Explorar">${LOGO_TEXTO}</a>
+    <a class="logo" href="/explorar/" aria-label="StudyBeats, ir a Explorar">${LOGO_TEXTO}</a>
     <nav class="nav" aria-label="Principal">
       ${NAV.map((n) => `
         <a href="${n.href}" class="${n.id === activo ? 'activo' : ''}" ${n.id === activo ? 'aria-current="page"' : ''}>
@@ -221,7 +221,7 @@ function renderSidebar(activo, usuario) {
 
   $('#btn-salir').addEventListener('click', async () => {
     await db.auth.signOut();
-    location.replace('index.html');
+    location.replace('/');
   });
 }
 

@@ -56,7 +56,7 @@ function noEncontrada() {
       ${ICONOS.playlist}
       <h3>Playlist no encontrada</h3>
       <p>Puede que se haya eliminado o que no sea tuya.</p>
-      <a href="playlists.html" class="btn btn-primario">Ir a Mis playlists</a>
+      <a href="/playlists/" class="btn btn-primario">Ir a Mis playlists</a>
     </div>`;
 }
 

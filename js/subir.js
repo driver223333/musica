@@ -137,7 +137,7 @@ async function subir(e) {
     return fallo('No se pudo guardar la pista: ' + errFila.message);
   }
 
-  location.href = 'mis-pistas.html?ok=subida';
+  location.href = '/mis-pistas/?ok=subida';
 }
 
 function fallo(texto) {

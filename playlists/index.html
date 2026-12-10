@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Playlist · StudyBeats</title>
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <title>Mis playlists · StudyBeats</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="app">
   <aside id="sidebar" class="sidebar"></aside>
 
   <main class="contenido">
-    <a href="playlists.html" class="volver" id="volver">Volver a Mis playlists</a>
-
-    <header class="playlist-cabecera" id="cabecera"></header>
+    <header class="cabecera">
+      <div>
+        <h1>Mis playlists</h1>
+        <p id="contador">Cargando...</p>
+      </div>
+      <button class="btn btn-primario" id="btn-nueva">Nueva playlist</button>
+    </header>
 
     <section id="lista"></section>
   </main>
 
-  <script type="module" src="js/playlist.js"></script>
+  <script type="module" src="/js/playlists.js"></script>
 </body>
 </html>
